@@ -64,10 +64,13 @@ const stats: MemberParticipationStat[] = [
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  vi.useRealTimers();
 });
 
 describe("stats page", () => {
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-03-15T00:00:00.000Z"));
     useStatsStore.setState({
       stats: [],
       search: "",
